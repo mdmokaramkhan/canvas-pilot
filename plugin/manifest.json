@@ -1,0 +1,28 @@
+{
+  "name": "Canvas Pilot",
+  "id": "1996963024791206433",
+  "api": "1.0.0",
+  "editorType": [
+    "figma",
+    "dev"
+  ],
+  "permissions": [],
+  "main": "dist/main.js",
+  "ui": "dist/index.html",
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "http://localhost:38450/",
+      "ws://localhost:38450/",
+      "https://localhost:38450/",
+      "wss://localhost:38450/"
+    ],
+    "devAllowedDomains": [
+      "http://localhost:38450/",
+      "ws://localhost:38450/",
+      "https://localhost:38450/",
+      "wss://localhost:38450/"
+    ],
+    "reasoning": "Canvas Pilot connects to the Canvas Pilot MCP server running on this computer (localhost:38450) to receive design commands from your AI agent."
+  }
+}

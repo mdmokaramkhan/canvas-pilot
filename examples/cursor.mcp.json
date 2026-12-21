@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "canvas-pilot": { "url": "http://localhost:38450/mcp" }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "canvas-pilot": {
+      "command": "node",
+      "args": ["/ABSOLUTE/PATH/TO/canvas-pilot/server/dist/index.js"],
+      "env": { "TRANSPORT": "stdio" }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "canvas-pilot",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Canvas Pilot: let AI agents read and build Figma designs over MCP.",
+  "license": "Apache-2.0",
+  "scripts": {
+    "setup": "npm --prefix server install && npm --prefix plugin install && npm run build",
+    "build": "npm --prefix server run build && npm --prefix plugin run build",
+    "start": "npm --prefix server start",
+    "start:stdio": "npm --prefix server run start:stdio",
+    "typecheck": "npm --prefix server run build && npm --prefix plugin run tsc",
+    "smoke": "node scripts/smoke-test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}

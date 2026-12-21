@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" fill="none">
+  <defs>
+    <!-- soft outdoor blur, like a desktop wallpaper behind the window -->
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DCE6EE"/><stop offset=".45" stop-color="#E9EDE6"/><stop offset=".75" stop-color="#C9D8BF"/><stop offset="1" stop-color="#DCD3C4"/>
+    </linearGradient>
+    <radialGradient id="bushL" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 420) rotate(90) scale(260 240)">
+      <stop stop-color="#8FA97A" stop-opacity=".75"/><stop offset="1" stop-color="#8FA97A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bushR" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1240 140) rotate(90) scale(220 260)">
+      <stop stop-color="#B9C9D6" stop-opacity=".9"/><stop offset="1" stop-color="#B9C9D6" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="win" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="24" stdDeviation="28" flood-color="#2E3A2A" flood-opacity=".22"/></filter>
+    <filter id="card" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity=".06"/></filter>
+    <clipPath id="w"><rect x="70" y="56" width="1140" height="560" rx="26"/></clipPath>
+  </defs>
+
+  <rect width="1280" height="560" fill="url(#sky)"/>
+  <rect width="1280" height="560" fill="url(#bushL)"/>
+  <rect width="1280" height="560" fill="url(#bushR)"/>
+
+  <!-- window -->
+  <g filter="url(#win)"><rect x="70" y="56" width="1140" height="560" rx="26" fill="#F7F7F8"/></g>
+  <g clip-path="url(#w)">
+    <!-- sidebar -->
+    <rect x="70" y="56" width="300" height="560" fill="#FAFAFA"/>
+    <line x1="370" y1="56" x2="370" y2="616" stroke="#E6E6E9" stroke-width="2"/>
+    <circle cx="104" cy="92" r="8" fill="#FF5F57"/><circle cx="128" cy="92" r="8" fill="#FEBC2E"/><circle cx="152" cy="92" r="8" fill="#28C840"/>
+    <!-- robot avatar -->
+    <circle cx="128" cy="160" r="32" fill="#FFFFFF" stroke="#E6E6E9" stroke-width="2"/>
+    <g transform="translate(101 133) scale(1.12)">
+      <line x1="24" y1="6.5" x2="24" y2="11.5" stroke="#9AA3B2" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="24" cy="5.5" r="3" fill="#FF6A2B"/>
+      <rect x="4.5" y="21" width="5" height="11" rx="2.5" fill="#C9D3E3"/><rect x="38.5" y="21" width="5" height="11" rx="2.5" fill="#C9D3E3"/>
+      <rect x="8" y="11.5" width="32" height="29" rx="10" fill="#FFFFFF" stroke="#D9E0EB" stroke-width="1.5"/>
+      <rect x="12.5" y="17" width="23" height="15" rx="7" fill="#EAF2FF"/>
+      <circle cx="19" cy="24" r="2.6" fill="#1F2937"/><circle cx="29" cy="24" r="2.6" fill="#1F2937"/>
+      <circle cx="19.9" cy="23.1" r=".8" fill="#fff"/><circle cx="29.9" cy="23.1" r=".8" fill="#fff"/>
+      <path d="M20.5 35.3c2.1 1.5 4.9 1.5 7 0" stroke="#9AA3B2" stroke-width="1.8" stroke-linecap="round"/>
+      <circle cx="14.5" cy="35" r="1.6" fill="#FFC9B5"/><circle cx="33.5" cy="35" r="1.6" fill="#FFC9B5"/>
+    </g>
+    <circle cx="152" cy="184" r="7" fill="#1F9D55" stroke="#FAFAFA" stroke-width="3"/>
+    <text x="176" y="156" fill="#1C1C1E" font-family="Inter, SF Pro Display, Segoe UI, Helvetica, Arial, sans-serif" font-size="22" font-weight="600">Canvas Pilot</text>
+    <text x="176" y="180" fill="#8E8E93" font-family="Inter, SF Pro Text, Segoe UI, Helvetica, Arial, sans-serif" font-size="15">AI agents × Figma</text>
+    <line x1="70" y1="222" x2="370" y2="222" stroke="#E6E6E9" stroke-width="2"/>
+    <g font-family="Inter, SF Pro Text, Segoe UI, Helvetica, Arial, sans-serif">
+      <text x="104" y="262" fill="#9A9AA0" font-size="13" letter-spacing="1">MCP SERVER</text>
+      <rect x="92" y="278" width="252" height="40" rx="10" fill="#EFEFF1" stroke="#E2E2E6"/>
+      <path d="M110 291l8 8-8 8M120 307h6" stroke="#1C1C1E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <text x="138" y="304" fill="#1C1C1E" font-size="17" font-weight="500">75 design tools</text>
+      <circle cx="116" cy="346" r="7" stroke="#8E8E93" stroke-width="2" fill="none"/>
+      <text x="138" y="352" fill="#8E8E93" font-size="17">Tokens &amp; styles</text>
+      <path d="M108 388c4-6 12-6 16 0-4 6-12 6-16 0Z" stroke="#8E8E93" stroke-width="2" fill="none"/>
+      <text x="138" y="394" fill="#8E8E93" font-size="17">See its own work</text>
+      <rect x="109" y="424" width="14" height="16" rx="3" stroke="#8E8E93" stroke-width="2" fill="none"/>
+      <text x="138" y="436" fill="#8E8E93" font-size="17">Safe multi-file</text>
+      <text x="104" y="496" fill="#9A9AA0" font-size="13" letter-spacing="1">WORKS WITH</text>
+      <text x="104" y="524" fill="#6B6B70" font-size="15">Claude Code · Cursor</text>
+      <text x="104" y="546" fill="#6B6B70" font-size="15">Claude Desktop · any MCP</text>
+    </g>
+
+    <!-- main area -->
+    <g font-family="Inter, SF Pro Text, Segoe UI, Helvetica, Arial, sans-serif">
+      <path d="M412 104l-6 6 6 6" stroke="#1C1C1E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="426" y="116" fill="#8E8E93" font-size="19">Home</text>
+      <text x="482" y="116" fill="#1C1C1E" font-size="19">/  Your Figma file</text>
+      <rect x="402" y="140" width="370" height="42" rx="11" fill="#EFEFF1" stroke="#E2E2E6"/>
+      <circle cx="426" cy="160" r="7" stroke="#8E8E93" stroke-width="2"/><path d="m431 165 5 5" stroke="#8E8E93" stroke-width="2" stroke-linecap="round"/>
+      <text x="446" y="167" fill="#8E8E93" font-size="17">“Build the login screen…”</text>
+      <rect x="1050" y="140" width="128" height="42" rx="11" fill="#EFEFF1" stroke="#E2E2E6"/>
+      <text x="1074" y="167" fill="#6B6B70" font-size="16">⚡ batch</text>
+    </g>
+
+    <!-- boards -->
+    <g font-family="Inter, SF Pro Text, Segoe UI, Helvetica, Arial, sans-serif">
+      <!-- pink -->
+      <rect x="402" y="206" width="380" height="370" rx="24" fill="#FBE7EF" stroke="#F4CDDD" stroke-width="2"/>
+      <text x="428" y="246" fill="#8E1B4E" font-size="20">Design</text>
+      <text x="734" y="246" fill="#8E1B4E" font-size="22">+  ⋯</text>
+      <rect x="416" y="266" width="352" height="296" rx="18" fill="#FFFFFF" filter="url(#card)"/>
+      <rect x="438" y="288" width="92" height="22" rx="5" fill="#E3F6EA"/><text x="446" y="304" fill="#1F9D55" font-size="13" font-weight="500">Screens 📱</text>
+      <rect x="538" y="288" width="118" height="22" rx="5" fill="#EFEFF1"/><text x="546" y="304" fill="#6B6B70" font-size="13" font-weight="500">Components 🧩</text>
+      <text x="438" y="350" fill="#1C1C1E" font-size="30" font-weight="700" letter-spacing="-.5">Your agent builds</text>
+      <text x="438" y="388" fill="#1C1C1E" font-size="30" font-weight="700" letter-spacing="-.5">in Figma 🤖</text>
+      <text x="438" y="426" fill="#3A3A3C" font-size="16">Frames, text, instances and auto</text>
+      <text x="438" y="448" fill="#3A3A3C" font-size="16">layout, live in the open file.</text>
+      <rect x="436" y="468" width="196" height="24" rx="5" fill="#FBE7EF"/><text x="442" y="486" fill="#1C1C1E" font-size="15">What will it build today?</text>
+      <text x="438" y="520" fill="#3A3A3C" font-size="16">create-frame · create-instance</text>
+      <text x="438" y="542" fill="#3A3A3C" font-size="16">set-text · bind-variable…</text>
+
+      <!-- blue -->
+      <rect x="798" y="206" width="380" height="250" rx="24" fill="#E7EEFE" stroke="#CDDCFB" stroke-width="2"/>
+      <text x="824" y="246" fill="#1F4B8F" font-size="20">Tokens</text>
+      <text x="1130" y="246" fill="#1F4B8F" font-size="22">+  ⋯</text>
+      <rect x="812" y="266" width="352" height="176" rx="18" fill="#FFFFFF" filter="url(#card)"/>
+      <rect x="834" y="288" width="78" height="22" rx="5" fill="#FBE7EF"/><text x="842" y="304" fill="#8E1B4E" font-size="13" font-weight="500">Styles 🎨</text>
+      <text x="834" y="346" fill="#1C1C1E" font-size="28" font-weight="700" letter-spacing="-.5">On-brand, always 🎯</text>
+      <text x="834" y="378" fill="#3A3A3C" font-size="16">bg/brand</text>
+      <text x="834" y="400" fill="#3A3A3C" font-size="16">Heading/H1</text>
+      <rect x="832" y="410" width="104" height="24" rx="5" fill="#E7EEFE"/><text x="838" y="428" fill="#1C1C1E" font-size="15">radius/lg ✓</text>
+
+      <!-- green -->
+      <rect x="798" y="472" width="380" height="180" rx="24" fill="#E6F6DD" stroke="#CDEBBD" stroke-width="2"/>
+      <text x="824" y="512" fill="#2F6B12" font-size="20">Review</text>
+      <text x="1130" y="512" fill="#2F6B12" font-size="22">+  ⋯</text>
+      <rect x="812" y="532" width="352" height="120" rx="18" fill="#FFFFFF" filter="url(#card)"/>
+      <rect x="834" y="552" width="86" height="22" rx="5" fill="#E3F6EA"/><text x="842" y="568" fill="#1F9D55" font-size="13" font-weight="500">Export 👀</text>
+    </g>
+  </g>
+</svg>
