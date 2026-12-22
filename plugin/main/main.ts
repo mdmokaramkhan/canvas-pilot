@@ -166,6 +166,13 @@ function main() {
   const additionalData = `<div id='data' />`;
   const html = `${additionalData}${__html__}`;
   figma.showUI(`${html}`, { width: 400, height: 640, themeColors: true, title: 'Canvas Pilot' });
+
+  // Puts a one-click Canvas Pilot button in the file's right panel. Saved in the file, so write it only once.
+  try {
+    if (!('open' in figma.root.getRelaunchData())) figma.root.setRelaunchData({ open: 'Connect this file to your agent' });
+  } catch (error) {
+    console.log('No relaunch button: this file is read-only', error);
+  }
 }
 
 main();

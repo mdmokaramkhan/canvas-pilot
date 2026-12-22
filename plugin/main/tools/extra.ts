@@ -3,6 +3,7 @@
 import { ToolResult } from "./tool-result";
 import { convertToRGBA } from "utils/color-conversion";
 import { getFontStyle } from "utils/get-font-style";
+import { buildLayer, getParent } from "utils/build-layer";
 
 const ok = (content: any): ToolResult => ({ isError: false, content });
 const fail = (content: any): ToolResult => ({ isError: true, content });
@@ -29,7 +30,7 @@ function paintFrom(p: any): Paint {
     return { type: p.type, gradientTransform: p.type === "GRADIENT_RADIAL" ? [[1, 0, 0], [0, 1, 0]] : gradientTransform(p.angle || 0), gradientStops: stops, ...(p.opacity !== undefined ? { opacity: p.opacity } : {}) } as GradientPaint;
 }
 async function place(n: SceneNode, a: any) {
-    if (a.parentId) { const p = await node(a.parentId); p.appendChild(n); }
+    if (a.parentId) (await getParent(a.parentId)).appendChild(n);
     if (a.x !== undefined) n.x = a.x; if (a.y !== undefined) n.y = a.y; if (a.name) n.name = a.name;
 }
 async function loadFontsOf(t: TextNode) {
@@ -189,18 +190,24 @@ async function groupNodes(a: any) {
 async function ungroup(a: any) { const n: any = await node(a.id); const kids = figma.ungroup(n); return ok(kids.map(brief)); }
 async function setMask(a: any) { const n: any = await node(a.id); n.isMask = a.isMask; return ok(brief(n)); }
 async function createEllipse(a: any) {
-    const e = figma.createEllipse(); e.resize(a.width, a.height); if (a.color) e.fills = [solid(a.color)];
-    if (a.arcStart !== undefined || a.arcEnd !== undefined || a.innerRadius !== undefined) e.arcData = { startingAngle: (a.arcStart || 0) * Math.PI / 180, endingAngle: (a.arcEnd ?? 360) * Math.PI / 180, innerRadius: a.innerRadius || 0 };
-    await place(e, { name: "Ellipse", ...a }); return ok(brief(e));
+    return buildLayer(figma.createEllipse(), async e => {
+        e.resize(a.width, a.height); if (a.color) e.fills = [solid(a.color)];
+        if (a.arcStart !== undefined || a.arcEnd !== undefined || a.innerRadius !== undefined) e.arcData = { startingAngle: (a.arcStart || 0) * Math.PI / 180, endingAngle: (a.arcEnd ?? 360) * Math.PI / 180, innerRadius: a.innerRadius || 0 };
+        await place(e, { name: "Ellipse", ...a }); return ok(brief(e));
+    });
 }
 async function createLine(a: any) {
-    const l = figma.createLine(); l.resize(a.length, 0); l.strokes = [solid(a.color || "#000000FF")]; l.strokeWeight = a.weight || 1;
-    if (a.dash) l.dashPattern = a.dash; if (a.rotation) l.rotation = a.rotation; await place(l, { name: "Line", ...a }); return ok(brief(l));
+    return buildLayer(figma.createLine(), async l => {
+        l.resize(a.length, 0); l.strokes = [solid(a.color || "#000000FF")]; l.strokeWeight = a.weight ?? 1;
+        if (a.dash) l.dashPattern = a.dash; if (a.rotation) l.rotation = a.rotation; await place(l, { name: "Line", ...a }); return ok(brief(l));
+    });
 }
 async function createSvg(a: any) {
-    const f = figma.createNodeFromSvg(a.svg); await place(f, { name: "SVG", ...a });
-    if (a.width && a.height) f.resize(a.width, a.height); else if (a.width) f.rescale(a.width / f.width);
-    return ok(brief(f));
+    return buildLayer(figma.createNodeFromSvg(a.svg), async f => {
+        await place(f, { name: "SVG", ...a });
+        if (a.width && a.height) f.resize(a.width, a.height); else if (a.width) f.rescale(a.width / f.width);
+        return ok(brief(f));
+    });
 }
 async function booleanOp(a: any) {
     const ns = await nodes(a.ids); const p = ns[0].parent;
@@ -243,10 +250,11 @@ async function setImageFill(a: any) { const n: any = await node(a.id); await ima
 async function uploadImage(a: any) {
     if (a.targetId) { const n: any = await node(a.targetId); await imageFill(n, a.imageBase64, a.scaleMode); return ok(brief(n)); }
     const img = figma.createImage(figma.base64Decode(a.imageBase64)); const size = await img.getSizeAsync();
-    const r = figma.createRectangle();
-    const w = a.width || (a.height ? size.width * a.height / size.height : size.width), h = a.height || (a.width ? size.height * a.width / size.width : size.height);
-    r.resize(w, h); r.fills = [{ type: "IMAGE", imageHash: img.hash, scaleMode: a.scaleMode || "FILL" }]; if (a.radius) r.cornerRadius = a.radius;
-    await place(r, { name: "Image", ...a }); return ok({ ...brief(r), imageSize: size });
+    return buildLayer(figma.createRectangle(), async r => {
+        const w = a.width || (a.height ? size.width * a.height / size.height : size.width), h = a.height || (a.width ? size.height * a.width / size.width : size.height);
+        r.resize(w, h); r.fills = [{ type: "IMAGE", imageHash: img.hash, scaleMode: a.scaleMode || "FILL" }]; if (a.radius) r.cornerRadius = a.radius;
+        await place(r, { name: "Image", ...a }); return ok({ ...brief(r), imageSize: size });
+    });
 }
 
 // ---------------- scripting ----------------

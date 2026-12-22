@@ -21,9 +21,11 @@ export async function setLayout(args: SetLayoutParams): Promise<ToolResult> {
         }
     }
 
-    if (args.wrap) {
+    if (args.wrap !== undefined) {
         if ("layoutWrap" in node) {
-            (node as unknown as { layoutWrap: string }).layoutWrap = args.wrap ? "WRAP" : "NO_WRAP";
+            const layoutWrap = args.wrap ? "WRAP" : "NO_WRAP";
+            // Figma throws on any layoutWrap change outside HORIZONTAL, where it is already NO_WRAP
+            if (node.layoutWrap !== layoutWrap) (node as unknown as { layoutWrap: string }).layoutWrap = layoutWrap;
         }
         else {
             errorMessage += "Node does not have a layoutWrap property\n";
@@ -39,7 +41,7 @@ export async function setLayout(args: SetLayoutParams): Promise<ToolResult> {
     }
 
     if (args.mode === "HORIZONTAL" || args.mode === "VERTICAL") {
-        if (args.itemSpacing) {
+        if (args.itemSpacing !== undefined) {
             if ("itemSpacing" in node) {
                 (node as unknown as { itemSpacing: number }).itemSpacing = args.itemSpacing;
             }
@@ -65,7 +67,7 @@ export async function setLayout(args: SetLayoutParams): Promise<ToolResult> {
         }
     }
 
-    if (args.paddingLeft) {
+    if (args.paddingLeft !== undefined) {
         if ("paddingLeft" in node) {
             (node as unknown as { paddingLeft: number }).paddingLeft = args.paddingLeft;
         }
@@ -73,7 +75,7 @@ export async function setLayout(args: SetLayoutParams): Promise<ToolResult> {
             errorMessage += "Node does not have a paddingLeft property\n";
         }
     }
-    if (args.paddingRight) {
+    if (args.paddingRight !== undefined) {
         if ("paddingRight" in node) {
             (node as unknown as { paddingRight: number }).paddingRight = args.paddingRight;
         }
@@ -81,7 +83,7 @@ export async function setLayout(args: SetLayoutParams): Promise<ToolResult> {
             errorMessage += "Node does not have a paddingRight property\n";
         }
     }
-    if (args.paddingTop) {
+    if (args.paddingTop !== undefined) {
         if ("paddingTop" in node) {
             (node as unknown as { paddingTop: number }).paddingTop = args.paddingTop;
         }
@@ -89,7 +91,7 @@ export async function setLayout(args: SetLayoutParams): Promise<ToolResult> {
             errorMessage += "Node does not have a paddingTop property\n";
         }
     }
-    if (args.paddingBottom) {
+    if (args.paddingBottom !== undefined) {
         if ("paddingBottom" in node) {
             (node as unknown as { paddingBottom: number }).paddingBottom = args.paddingBottom;
         }

@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Canvas Pilot Figma plugin: runs MCP commands from your AI agent inside the open file.",
   "scripts": {
-    "test": "npm run tsc && npm run build",
+    "test": "npm run tsc && npm run build && node test/tools.test.mjs",
     "tsc": "npm run tsc:main && npm run tsc:ui",
     "tsc:main": "tsc --noEmit -p main",
     "tsc:ui": "tsc --noEmit -p ui",

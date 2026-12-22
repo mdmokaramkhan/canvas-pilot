@@ -1,6 +1,7 @@
 import { CloneNodeParams } from "@shared/types";
 import { ToolResult } from "tools/tool-result";
 import { serializeNode } from "serialization/serialization";
+import { buildLayer, getParent } from "utils/build-layer";
 
 // Figma puts node.clone() on the page the user is looking at; put the copy next to the original
 // (or in parentId) so it never lands on the wrong page.
@@ -10,13 +11,13 @@ export async function cloneNode(args: CloneNodeParams): Promise<ToolResult> {
         return { isError: true, content: "Node not found" };
     }
     const sceneNode = node as SceneNode;
-    const copy = sceneNode.clone();
-    copy.name = args.name ?? sceneNode.name;
-    const parent: any = args.parentId ? await figma.getNodeByIdAsync(args.parentId) : sceneNode.parent;
-    if (!parent || !("insertChild" in parent)) return { isError: true, content: "Parent not found" };
-    const index = args.index ?? (parent === sceneNode.parent ? parent.children.indexOf(sceneNode) + 1 : parent.children.length);
-    parent.insertChild(Math.min(index, parent.children.length), copy);
-    if (args.x !== undefined) copy.x = args.x;
-    if (args.y !== undefined) copy.y = args.y;
-    return { isError: false, content: serializeNode(copy) };
+    return buildLayer(sceneNode.clone(), async copy => {
+        copy.name = args.name ?? sceneNode.name;
+        const parent: any = args.parentId ? await getParent(args.parentId) : sceneNode.parent;
+        const index = args.index ?? (parent === sceneNode.parent ? parent.children.indexOf(sceneNode) + 1 : parent.children.length);
+        parent.insertChild(Math.min(index, parent.children.length), copy);
+        if (args.x !== undefined) copy.x = args.x;
+        if (args.y !== undefined) copy.y = args.y;
+        return { isError: false, content: serializeNode(copy) };
+    });
 }

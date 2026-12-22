@@ -38,6 +38,8 @@ Open the file, then **Plugins → Development → Canvas Pilot**. The window sho
 - **Copy config**: copies the MCP client config.
 - **Activity**: each command your agent runs, its time, and any error.
 
+After the first run, the file has a **Canvas Pilot** button in the right panel on every page. It shows when nothing is selected, and one click opens the plugin. The button is saved in the file, so it needs edit access. One launch covers all pages of a file; Figma doesn't let a plugin start by itself.
+
 Keep the window open while the agent works. You can open the plugin in several files at once (see section 6).
 
 > After pulling changes or rebuilding the plugin, close the plugin window and start it again from **Plugins → Development** so Figma loads the new build.
@@ -131,5 +133,7 @@ Prompt examples:
 | Port 38450 in use | Another server (or a stdio client) is running. Stop it: `lsof -ti tcp:38450 \| xargs kill`. |
 | Font errors on text tools | The font must be installed (or available in Figma). Use the exact style name, e.g. `Semi Bold`. |
 | Shapes after `boolean-op` are grey | Figma gives boolean results a default fill; set it with `set-fills`. |
+
+Every failed tool call is added to `server/logs/failures.log`, one JSON object per line: time, tool, error, arguments, duration and Figma file. Failed steps inside a `batch` get their own line, with the step number and command. Arguments can contain text from your designs, so check the file before you share it.
 
 Run `npm run smoke` at any time to check the server and, if a file is connected, read its page list (read-only).

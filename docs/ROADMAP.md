@@ -17,7 +17,7 @@ Canvas Pilot is step one of a design-to-code pipeline run by agents.
 - [x] `export-node` so agents can see what they built
 - [x] `batch` for speed
 - [ ] Published npm package (`npx canvas-pilot-server`)
-- [ ] Automated tests against a mock Figma API
+- [x] Automated tests against a mock Figma API (core tools; extend `plugin/test/` as tools change)
 
 ## Phase 2: Design spec export
 

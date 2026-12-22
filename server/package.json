@@ -9,6 +9,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
+    "test": "npm run build && node test/failure-log.test.mjs",
     "bundle": "rollup -c",
     "start": "tsc && node dist/index.js",
     "start:stdio": "tsc && TRANSPORT=stdio node dist/index.js",
