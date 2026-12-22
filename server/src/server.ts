@@ -5,6 +5,7 @@ import { registerExtraTools } from "./tools/extra.js";
 import type { Server } from "socket.io";
 import { SocketManager } from "./socket-manager.js";
 import { Orchestrator } from "./orchestrator.js";
+import { logFailures } from "./failure-log.js";
 import { getSelection } from "./tools/read/get-selection.js";
 import { getNodeInfo } from "./tools/read/get-node-info.js";
 import { createRectangle } from "./tools/create/create-rectangle.js";
@@ -65,6 +66,11 @@ export function buildServer(core: Core): McpServer {
         version: "1.0.0",
     });
  
+    logFailures(mcpServer, () => {
+        const files = core.socketManager.listClients();
+        return (session.target ? files.find(c => c.id === session.target) : files.length === 1 ? files[0] : undefined)?.fileName;
+    });
+
     // Register tools
 
     // Create tools

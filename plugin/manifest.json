@@ -9,6 +9,9 @@
   "permissions": [],
   "main": "dist/main.js",
   "ui": "dist/index.html",
+  "relaunchButtons": [
+    { "command": "open", "name": "Canvas Pilot" }
+  ],
   "documentAccess": "dynamic-page",
   "networkAccess": {
     "allowedDomains": [

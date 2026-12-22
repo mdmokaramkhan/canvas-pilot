@@ -13,6 +13,7 @@ const MAX_ITEMS = 300;
 
 type FileInfo = { fileName: string; page: string; user?: string | null };
 type Item = { id: string; command: string; state: "run" | "ok" | "bad"; started: number; ms?: number; error?: string };
+type Stats = { total: number; done: number; failed: number; ms: number };
 type View = "overview" | "activity";
 
 // ---------- small icons (stroke, 18px) ----------
@@ -70,6 +71,11 @@ function App() {
   const [connected, setConnected] = React.useState(demo && !location.hash.includes("offline"));
   const [file, setFile] = React.useState<FileInfo | null>(demo ? demoData().file : null);
   const [items, setItems] = React.useState<Item[]>(demo ? demoData().items : []);
+  // Totals live apart from the list, which only keeps the last MAX_ITEMS
+  const [stats, setStats] = React.useState<Stats>(() => {
+    const done = items.filter(i => i.ms !== undefined);
+    return { total: items.length, done: done.length, failed: items.filter(i => i.state === "bad").length, ms: done.reduce((a, i) => a + (i.ms || 0), 0) };
+  });
   const [view, setView] = React.useState<View>(demo && location.hash.includes("activity") ? "activity" : "overview");
   const [query, setQuery] = React.useState("");
   const [failedOnly, setFailedOnly] = React.useState(false);
@@ -81,14 +87,21 @@ function App() {
     const offInfo = on("FILE_INFO", (info: FileInfo) => { setFile(info); if (socket.connected) socket.emit("register", info); });
     socket.on("connect", () => { setConnected(true); emit("GET_FILE_INFO"); });
     socket.on("disconnect", () => setConnected(false));
+    const startedAt = new Map<string, number>();
     socket.on("start-task", (task: any) => {
-      setItems(l => [{ id: task.id, command: task.command, state: "run" as const, started: Date.now() }, ...l].slice(0, MAX_ITEMS));
+      const started = Date.now();
+      startedAt.set(task.id, started);
+      setStats(s => ({ ...s, total: s.total + 1 }));
+      setItems(l => [{ id: task.id, command: task.command, state: "run" as const, started }, ...l].slice(0, MAX_ITEMS));
       emit<StartTaskHandler>("START_TASK", { taskId: task.id, command: task.command, args: task.args });
     });
     const done = (ok: boolean) => (t: TaskFinishedHandler | TaskFailedHandler) => {
       socket.emit(ok ? "task-finished" : "task-failed", t);
+      const ms = Date.now() - (startedAt.get(t.taskId) ?? Date.now());
+      startedAt.delete(t.taskId);
+      setStats(s => ({ ...s, done: s.done + 1, failed: s.failed + (ok ? 0 : 1), ms: s.ms + ms }));
       setItems(l => l.map(i => (i.id === t.taskId
-        ? { ...i, state: ok ? ("ok" as const) : ("bad" as const), ms: Date.now() - i.started, ...(ok ? {} : { error: short(t.content) }) }
+        ? { ...i, state: ok ? ("ok" as const) : ("bad" as const), ms, ...(ok ? {} : { error: short(t.content) }) }
         : i)));
     };
     const offOk = on<TaskFinishedHandler>("TASK_FINISHED", done(true));
@@ -97,10 +110,9 @@ function App() {
     return () => { offInfo(); offOk(); offBad(); socket.close(); };
   }, []);
 
-  const finished = items.filter(i => i.ms !== undefined);
   const failed = items.filter(i => i.state === "bad").length;
-  const avg = finished.length ? Math.round(finished.reduce((a, i) => a + (i.ms || 0), 0) / finished.length) : undefined;
-  const busy = items.some(i => i.state === "run");
+  const avg = stats.done ? Math.round(stats.ms / stats.done) : undefined;
+  const busy = stats.total > stats.done;
   const q = query.trim().toLowerCase();
   const shown = items.filter(i => (!failedOnly || i.state === "bad") && (!q || i.command.includes(q) || (i.error || "").toLowerCase().includes(q)));
   const copyConfig = () => { copy(MCP_CONFIG); emit("NOTIFY", "MCP config copied"); };
@@ -189,8 +201,8 @@ function App() {
             <Board tone="green" title="This session">
               <div className="tags"><span className="tag green">Stats 📈</span></div>
               <div className="stats">
-                <div><b>{items.length}</b><span>Commands</span></div>
-                <div className={failed ? "bad" : ""}><b>{failed}</b><span>Failed</span></div>
+                <div><b>{stats.total}</b><span>Commands</span></div>
+                <div className={stats.failed ? "bad" : ""}><b>{stats.failed}</b><span>Failed</span></div>
                 <div><b>{fmt(avg)}</b><span>Avg time</span></div>
               </div>
             </Board>

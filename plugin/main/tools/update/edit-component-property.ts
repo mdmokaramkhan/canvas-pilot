@@ -26,7 +26,7 @@ export async function editComponentProperty(args: EditComponentPropertyParams): 
 
     const componentProperty = componentNode.editComponentProperty(args.name, {
         name: args.name,
-        defaultValue: args.defaultValue,
+        defaultValue: args.type === "BOOLEAN" ? args.defaultValue.toLowerCase() === "true" : args.defaultValue,
         preferredValues: preferredValues,
     });
 

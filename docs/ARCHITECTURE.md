@@ -26,6 +26,7 @@ sequenceDiagram
 | `streamable-http.ts` | Express + Socket.IO on one port. One `McpServer` per MCP session; idle sessions close after `CANVAS_PILOT_SESSION_IDLE_MS`. |
 | `stdio.ts` | Same core, one session, over stdin/stdout. |
 | `server.ts` | `createCore()` (shared task queue and sockets) and `buildServer()` (registers every tool for one session). |
+| `failure-log.ts` | Wraps the `tools/call` handler and appends every failure to `logs/failures.log`. |
 | `task-manager.ts` | Tasks with ids, timeouts and an optional target window. `SessionTasks` stores the file a session selected. |
 | `socket-manager.ts` | Tracks plugin windows (`register` carries the file name) and routes each task to exactly one window. Refuses when it can't decide safely. |
 | `tools/*.ts` | One registration per tool. `extra.ts` registers most of the extended set from a table; `export-node` and `upload-image` do file I/O on the server. |
@@ -46,11 +47,13 @@ sequenceDiagram
 1. **Schema**: add a zod schema and type in `server/src/shared/types/params/extra/index.ts`.
 2. **Server**: add a row `[name, description, Schema]` to the `SIMPLE` table in `server/src/tools/extra.ts` (or write a custom handler there if the server must do file or network work).
 3. **Plugin**: implement `async (args) => ToolResult` in `plugin/main/tools/extra.ts` and add it to `EXTRA_HANDLERS`.
-4. Build both, restart the server, reopen the plugin, then run `npm run smoke`.
+4. Add a test in `plugin/test/tools.test.mjs` and run `npm --prefix plugin test`. It runs the built plugin against a mock Figma.
+5. Build both, restart the server, reopen the plugin, then run `npm run smoke`.
 
 Rules of thumb:
 
 - Return small objects (`id`, `name`, `type`, bounds). Agents chain on `id`.
 - Use async APIs (`getNodeByIdAsync`, `setFillStyleIdAsync` and so on): the plugin runs with dynamic page loading.
 - Load fonts before changing text (`loadFontsOf` helper).
+- Wrap new layers in `buildLayer`, so a failed call removes them.
 - Never put nodes on `figma.currentPage` by accident: always append to an explicit parent.

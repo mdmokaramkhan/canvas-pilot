@@ -12,7 +12,7 @@ jobs:
           node-version: '22.x'
       - name: Server
         working-directory: server
-        run: npm ci && npm run build
+        run: npm ci && npm test
       - name: Plugin
         working-directory: plugin
-        run: npm ci && npm run tsc && npm run build
+        run: npm ci && npm test

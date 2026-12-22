@@ -15,7 +15,7 @@ export async function addComponentProperty(args: AddComponentPropertyParams): Pr
         name: args.name,
         type: args.type,
         defaultValue: args.type === "BOOLEAN"
-            ? Boolean(args.defaultValue)
+            ? args.defaultValue.toLowerCase() === "true"
             : args.defaultValue,
     };
     componentNode.addComponentProperty(property.name, property.type, property.defaultValue);
